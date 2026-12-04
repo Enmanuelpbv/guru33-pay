@@ -7,7 +7,7 @@
 <title>Guru33 Pay • Pagos Internacionales Directos</title>
 <style>
   *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0}
-  body{background:#070B14;color:#F8FAFC;max-width:480px;margin:auto;padding:16px;padding-bottom:60px}
+  body{background:#070B14;color:#F8FAFC;max-width:480px;margin:auto;padding:38px 16px 60px 16px}
   .hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #1E293B;margin-bottom:16px}
   .logo{font-size:20px;font-weight:900;color:#F59E0B}
   .logo span{color:#38BDF8}
@@ -148,7 +148,8 @@ function recalcular() {
   document.getElementById("lblLocal").innerText = mon + " $" + local;
   document.getElementById("lblUsdDetalle").innerText = "Monto neto a recibir: $" + usd.toFixed(2) + " USD (USDT)";
 
-  const baseRampa = cfgGlobal.enlace_rampa || "https://transak.com";
+  const latam = ["CO", "CL", "MX", "PE"].includes(p);
+  const baseRampa = latam ? "https://koywe.com" : (cfgGlobal.enlace_rampa || "https://transak.com");
   const w = encodeURIComponent(cfgGlobal.wallet_usdt_polygon || "");
   document.getElementById("btnRampa").href = baseRampa + (baseRampa.includes("?") ? "&" : "?") + "cryptoCurrencyCode=USDT&network=polygon&defaultFiatAmount=" + usd + "&fiatCurrency=" + mon + "&walletAddress=" + w;
 }
