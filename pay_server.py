@@ -54,7 +54,7 @@ def home():
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pay.html")
     return open(p, encoding="utf-8").read()
 
-@app.get("/api/info")
+@app.api_route("/api/info", methods=["GET", "HEAD"])
 def info():
     db = DB()
     db.execute("SELECT clave, valor FROM config WHERE clave != 'admin_pass'")
