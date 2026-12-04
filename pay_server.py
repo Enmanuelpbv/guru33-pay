@@ -120,3 +120,50 @@ def cambiar_estado(req: EstadoReq):
     db.commit()
     db.close()
     return {"ok": True}
+
+USDT_POLYGON = "0xc2132D05D31c914a87C6611C10748AEb04B58e8F"
+TOPIC_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+
+def revisar_blockchain_usdt(wallet: str, cobros_pendientes: list):
+    w = wallet.strip().lower()
+    if not w.startswith("0x") or len(w) != 42 or not cobros_pendientes:
+        return []
+    topic_to = "0x000000000000000000000000" + w[2:]
+    verificados = []
+    try:
+        rpc = "https://publicnode.com"
+        r_blk = requests.post(rpc, json={"jsonrpc": "2.0", "method": "eth_blockNumber", "params": [], "id": 1}, timeout=6)
+        ultimo = int(r_blk.json()["result"], 16)
+        desde = hex(max(0, ultimo - 2000))
+        r_logs = requests.post(rpc, json={
+            "jsonrpc": "2.0", "method": "eth_getLogs",
+            "params": [{"fromBlock": desde, "toBlock": "latest", "address": USDT_POLYGON, "topics": [TOPIC_TRANSFER, None, topic_to]}],
+            "id": 2
+        }, timeout=8)
+        logs = r_logs.json().get("result") or []
+        montos_red = [round(int(lg["data"], 16) / 1e6, 2) for lg in logs]
+        for c in cobros_pendientes:
+            esperado = round(float(c["monto_usd"]), 2)
+            if any(abs(m - esperado) <= 0.35 for m in montos_red):
+                verificados.append(c["id"])
+    except Exception:
+        pass
+    return verificados
+
+@app.get("/api/pendientes")
+def pendientes():
+    db = DB()
+    db.execute("SELECT valor FROM config WHERE clave = 'wallet_usdt_polygon'")
+    row_w = db.fetchone()
+    wallet = row_w["valor"] if row_w else ""
+    db.execute("SELECT * FROM cobros WHERE estado = 'PENDIENTE' ORDER BY id DESC LIMIT 15")
+    pends = db.fetchall()
+    auto_ok = revisar_blockchain_usdt(wallet, pends)
+    for cid in auto_ok:
+        db.execute("UPDATE cobros SET estado = 'VERIFICADO' WHERE id = ?", (cid,))
+    if auto_ok:
+        db.commit()
+        db.execute("SELECT * FROM cobros WHERE estado = 'PENDIENTE' ORDER BY id DESC LIMIT 15")
+        pends = db.fetchall()
+    db.close()
+    return {"pendientes": pends, "auto_verificados": auto_ok}
