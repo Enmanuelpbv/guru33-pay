@@ -196,7 +196,7 @@ function pedirAyudaWa() {
   const usd = document.getElementById("inUsd").value;
   const local = document.getElementById("lblLocal").innerText;
   const txt = "Hola! Estoy en Guru33 Pay (" + p + ") y necesito ayuda para enviar $" + usd + " USD (" + local + ").";
-  window.open("https://wa.me" + wa + "?text=" + encodeURIComponent(txt), "_blank");
+  window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(txt), "_blank");
 }
 function recalcular() {
   const p = document.getElementById("selPais").value;
@@ -249,7 +249,7 @@ async function reportarPago() {
   if (r.ok) {
     const wa = (cfgGlobal.whatsapp || "584227779666").replace(/\D/g, "");
     const txt = "Hola! Acabo de realizar un pago en Guru33 Pay:%0A• ID Pago: #" + d.id + "%0A• Cliente: " + cliente + " (" + pais + ")%0A• Concepto: " + concepto + "%0A• Monto: $" + monto_usd + " USD (" + monto_local + ")%0A• Método: " + metodo + "%0A• Ref: " + referencia;
-    window.open("https://wa.me" + wa + "?text=" + txt, "_blank");
+    window.open("https://wa.me/" + wa + "?text=" + txt, "_blank");
   }
 }
 
