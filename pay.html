@@ -181,7 +181,7 @@ function recalcular() {
   document.getElementById("lblUsdDetalle").innerText = "Monto neto a recibir: $" + usd.toFixed(2) + " USD (USDT)";
 
   const w = encodeURIComponent(cfgGlobal.wallet_usdt_polygon || "");
-  document.getElementById("btnRampa").href = "https://app.ramp." + "network/?swapAsset=POLYGON_USDT&fiatCurrency=" + mon + "&fiatValue=" + usd + "&userAddress=" + w;
+  document.getElementById("btnRampa").href = "https://guardarian." + "com/calculator/v1?partner_api_token=&default_fiat_currency=" + mon + "&default_fiat_amount=" + usd + "&default_crypto_currency=USDT&default_crypto_network=MATIC&payout_address=" + w;
 }
 
 function copiar(id) {
