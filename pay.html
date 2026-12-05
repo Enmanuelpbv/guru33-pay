@@ -79,7 +79,8 @@
         <b id="lblDatoPais" style="color:#FACC15;font-size:13px">Cargando datos...</b>
         <button class="btn-sec" style="width:auto;margin:0" onclick="copiar('lblDatoPais')">📋 Copiar</button>
       </div>
-      <a id="btnEnlaceLocal" href="#" target="_blank" class="hidden" style="display:block;width:100%;text-align:center;background:#16A34A;color:#fff;text-decoration:none;padding:11px;border-radius:9px;font-weight:800;font-size:13px;margin-top:10px">💳 ABRIR ENLACE DE PAGO DIRECTO</a>
+      <a id="btnEnlaceLocal" href="#" target="_blank" class="hidden" style="display:block;width:100%;text-align:center;background:#16A34A;color:#fff;text-decoration:none;padding:11px;border-radius:9px;font-weight:800;font-size:13px;margin-top:10px">💳 PAGAR AHORA (BANCO / TARJETA)</a>
+      <button id="btnAyudaWa" type="button" class="btn-sec" style="background:#1E293B;color:#38BDF8;border:1px solid #38BDF8;margin-top:8px" onclick="pedirAyudaWa()">💬 ¿Necesitas ayuda para pagar? Escríbeme</button>
     </div>
 
     <span class="lbl">6. Notificar Pago Realizado:</span>
@@ -189,6 +190,14 @@ function actualizarMapaPais() {
   mapaPaises[p] = document.getElementById("admDatoPais").value;
 }
 
+function pedirAyudaWa() {
+  const wa = (cfgGlobal.whatsapp || "584227779666").replace(/\D/g, "");
+  const p = document.getElementById("selPais").value;
+  const usd = document.getElementById("inUsd").value;
+  const local = document.getElementById("lblLocal").innerText;
+  const txt = "Hola! Estoy en Guru33 Pay (" + p + ") y necesito ayuda para enviar $" + usd + " USD (" + local + ").";
+  window.open("https://wa.me" + wa + "?text=" + encodeURIComponent(txt), "_blank");
+}
 function recalcular() {
   const p = document.getElementById("selPais").value;
   const usd = parseFloat(document.getElementById("inUsd").value) || 0;
