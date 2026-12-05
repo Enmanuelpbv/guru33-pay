@@ -43,6 +43,7 @@ class ConfigReq(BaseModel):
     wallet_usdt_polygon: str
     enlace_rampa: str
     whatsapp: str
+    margen_pct: str = '3.0'
 
 class EstadoReq(BaseModel):
     password: str
@@ -102,7 +103,8 @@ def admin_config(req: ConfigReq):
         ("binance_pay_id", req.binance_pay_id.strip()),
         ("wallet_usdt_polygon", req.wallet_usdt_polygon.strip()),
         ("enlace_rampa", req.enlace_rampa.strip()),
-        ("whatsapp", "".join(c for c in req.whatsapp if c.isdigit()))
+        ("whatsapp", "".join(c for c in req.whatsapp if c.isdigit())),
+        ("margen_pct", str(max(0.0, float(req.margen_pct or 0))))
     ]:
         db.execute("UPDATE config SET valor = ? WHERE clave = ?", (v, k))
     db.commit()

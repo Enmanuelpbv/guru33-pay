@@ -136,6 +136,8 @@
       <input id="cfgWallet">
       <span class="lbl">Enlace Pasarela Rampa (Transak / Koywe):</span>
       <input id="cfgRampa">
+      <span class="lbl">Margen / Comisión de Plataforma (%):</span>
+      <input id="cfgMargen" type="number" step="0.5" placeholder="Ej: 3.0">
       <span class="lbl">Tu WhatsApp (con 58):</span>
       <input id="cfgWa">
       <button class="btn" onclick="guardarCfg()">💾 GUARDAR CONFIGURACIÓN</button>
@@ -165,11 +167,14 @@ async function iniciar() {
   recalcular();
 }
 
+function roundTasa(v) { return Math.round(v * 100) / 100; }
 function recalcular() {
   const p = document.getElementById("selPais").value;
   const usd = parseFloat(document.getElementById("inUsd").value) || 0;
   const mon = monedas[p] || "USD";
-  const tasa = mon === "USD" ? 1 : (tasas[mon] || 1);
+  const margen = parseFloat(cfgGlobal.margen_pct || "3.0") || 0;
+  const tasaBase = mon === "USD" ? 1 : (tasas[mon] || 1);
+  const tasa = mon === "USD" ? 1 : roundTasa(tasaBase * (1 + margen / 100));
   const local = (usd * tasa).toLocaleString("es-CO", {maximumFractionDigits: 2});
   document.getElementById("lblLocal").innerText = mon + " $" + local;
   document.getElementById("lblTasaPais").innerText = mon === "USD" ? "Tasa directa en Dólares: 1 USD = 1.00 USDT" : ("Tasa aplicada hoy: 1 USD = " + tasa.toLocaleString("es-CO", {maximumFractionDigits: 2}) + " " + mon);
@@ -225,6 +230,7 @@ async function cargarAdmin() {
   document.getElementById("cfgWallet").value = cfgGlobal.wallet_usdt_polygon || "";
   document.getElementById("cfgRampa").value = cfgGlobal.enlace_rampa || "";
   document.getElementById("cfgWa").value = cfgGlobal.whatsapp || "";
+  document.getElementById("cfgMargen").value = cfgGlobal.margen_pct || "3.0";
 
   document.getElementById("listaCobros").innerHTML = d.cobros.map(c => `
     <div class="ped">
@@ -252,7 +258,8 @@ async function guardarCfg() {
       binance_pay_id: document.getElementById("cfgPayId").value,
       wallet_usdt_polygon: document.getElementById("cfgWallet").value,
       enlace_rampa: document.getElementById("cfgRampa").value,
-      whatsapp: document.getElementById("cfgWa").value
+      whatsapp: document.getElementById("cfgWa").value,
+      margen_pct: document.getElementById("cfgMargen").value
     })
   });
   alert("¡Datos de Binance guardados!");

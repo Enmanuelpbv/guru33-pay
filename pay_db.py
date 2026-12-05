@@ -62,7 +62,8 @@ def init_db():
         ("binance_pay_id", "Configura tu Binance Pay ID"),
         ("wallet_usdt_polygon", "Configura tu Wallet 0x... (Polygon/BEP20)"),
         ("enlace_rampa", "https://global.transak.com/"),
-        ("whatsapp", "584227779666")
+        ("whatsapp", "584227779666"),
+        ("margen_pct", "3.0")
     ]:
         db.execute("SELECT clave FROM config WHERE clave = ?", (k,))
         if not db.fetchone():
