@@ -76,7 +76,7 @@
       • Si <b>solo usas tu banco</b> (Nequi, PSE, CuentaRUT, SPEI, Yape o tarjeta) y no tienes cuenta cripto, usa la <b>Opción A</b>.<br>
       • Si <b>ya tienes Binance, El Dorado o Airtm</b>, usa la <b>Opción B</b> (comisión $0).
     </div>
-    <p style="font-size:12px;color:#94A3B8;margin-top:10px"><b>Opción A (Desde tu Banco / Tarjeta sin tener cripto):</b></p>
+    <p style="font-size:12px;color:#94A3B8;margin-top:10px"><b>Opción A (Desde tu Banco / PIX / Tarjeta sin tener cripto):</b><br><span style="font-size:11px;color:#94A3B8">1. Copia tu Wallet abajo (📋) • 2. Toca el botón azul y pégala como destino • 3. Paga en tu moneda local.</span></p>
     <a id="btnRampa" href="#" target="_blank" style="display:block;text-align:center;background:#0284C7;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:800;font-size:13px;margin-top:6px">💳 PAGAR CON BANCO / TARJETA LOCAL</a>
     <div class="dato-box">
       <span>Wallet Destino (USDT Polygon/BEP20): <b id="lblWallet">...</b></span>
@@ -181,7 +181,7 @@ function recalcular() {
   document.getElementById("lblUsdDetalle").innerText = "Monto neto a recibir: $" + usd.toFixed(2) + " USD (USDT)";
 
   const w = encodeURIComponent(cfgGlobal.wallet_usdt_polygon || "");
-  document.getElementById("btnRampa").href = "https://guardarian." + "com/calculator/v1?partner_api_token=&default_fiat_currency=" + mon + "&default_fiat_amount=" + usd + "&default_crypto_currency=USDT&default_crypto_network=MATIC&payout_address=" + w;
+  document.getElementById("btnRampa").href = "https://paybis." + "com/buy-tether-polygon/";
 }
 
 function copiar(id) {
