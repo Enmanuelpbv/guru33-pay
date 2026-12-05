@@ -112,7 +112,20 @@
 
       <span class="lbl">Generar Enlace Directo para Enviar a un Cliente:</span>
       <div style="display:flex;gap:6px;margin-top:6px">
-        <select id="genPais" style="margin:0"><option value="CO">Colombia</option><option value="CL">Chile</option><option value="MX">México</option><option value="PE">Perú</option><option value="US">EE. UU.</option></select>
+        <select id="genPais" style="margin:0">
+          <option value="CO">🇨🇴 Colombia (COP)</option>
+          <option value="CL">🇨🇱 Chile (CLP)</option>
+          <option value="MX">🇲🇽 México (MXN)</option>
+          <option value="PE">🇵🇪 Perú (PEN)</option>
+          <option value="BR">🇧🇷 Brasil (BRL)</option>
+          <option value="AR">🇦🇷 Argentina (ARS)</option>
+          <option value="EC">🇪🇨 Ecuador (USD)</option>
+          <option value="PA">🇵🇦 Panamá (USD)</option>
+          <option value="BO">🇧🇴 Bolivia (BOB)</option>
+          <option value="DO">🇩🇴 Rep. Dominicana (DOP)</option>
+          <option value="ES">🇪🇸 España / Europa (EUR)</option>
+          <option value="US">🇺🇸 EE. UU. / Global (USD)</option>
+        </select>
         <input id="genMonto" type="number" value="10" style="margin:0;width:90px" placeholder="USD">
         <button class="btn-sec" style="margin:0;width:auto;background:#0284C7" onclick="copiarEnlaceCliente()">🔗 Copiar Link</button>
       </div>
