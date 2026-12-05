@@ -7,11 +7,11 @@
 <title>Guru33 Pay • Pagos Internacionales Directos</title>
 <style>
   *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0}
-  body{background:#070B14;color:#F8FAFC;max-width:480px;margin:auto;padding:38px 16px 60px 16px}
+  body{background:radial-gradient(circle at top right,#0F294A 0%,#070B14 55%,#04060B 100%);min-height:100vh;color:#F8FAFC;max-width:480px;margin:auto;padding:38px 16px 60px 16px}
   .hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #1E293B;margin-bottom:16px}
   .logo{font-size:20px;font-weight:900;color:#F59E0B}
   .logo span{color:#38BDF8}
-  .card{background:#111827;border:1px solid #1E293B;border-radius:16px;padding:16px;margin-bottom:14px}
+  .card{background:rgba(17,24,39,0.88);backdrop-filter:blur(10px);border:1px solid rgba(56,189,248,0.22);border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,0.45);padding:16px;margin-bottom:14px}
   .lbl{font-size:12px;color:#94A3B8;margin-top:10px;display:block;font-weight:600}
   input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#070B14;color:#fff;margin-top:6px;font-size:14px}
   .btn{width:100%;padding:13px;border:none;border-radius:10px;background:#F59E0B;color:#000;font-weight:900;font-size:14px;margin-top:12px;cursor:pointer}
@@ -37,11 +37,18 @@
 
     <span class="lbl">1. Tu País:</span>
     <select id="selPais" onchange="recalcular()">
-      <option value="CO">🇨🇴 Colombia (Pesos COP • Nequi / PSE)</option>
-      <option value="CL">🇨🇱 Chile (Pesos CLP • CuentaRUT / Webpay)</option>
-      <option value="MX">🇲🇽 México (Pesos MXN • SPEI / Tarjeta)</option>
-      <option value="PE">🇵🇪 Perú (Soles PEN • Yape / Plin / Tarjeta)</option>
-      <option value="US">🇺🇸 EE. UU. / Global (Dólares USD)</option>
+      <option value="CO">🇨🇴 Colombia (COP • Nequi / PSE / Bancolombia)</option>
+      <option value="CL">🇨🇱 Chile (CLP • CuentaRUT / Webpay / Khipu)</option>
+      <option value="MX">🇲🇽 México (MXN • SPEI / OXXO / Tarjeta)</option>
+      <option value="PE">🇵🇪 Perú (PEN • Yape / Plin / BCP)</option>
+      <option value="AR">🇦🇷 Argentina (ARS • Mercado Pago / Transferencia)</option>
+      <option value="EC">🇪🇨 Ecuador (USD • Banco Pichincha / Guayaquil)</option>
+      <option value="PA">🇵🇦 Panamá (USD • Yappy / ACH / Tarjeta)</option>
+      <option value="BO">🇧🇴 Bolivia (BOB • QR Simple / Banco)</option>
+      <option value="DO">🇩🇴 Rep. Dominicana (DOP • Banreservas / Popular)</option>
+      <option value="BR">🇧🇷 Brasil (BRL • PIX / Tarjeta)</option>
+      <option value="ES">🇪🇸 España / Europa (EUR • SEPA / Bizum / Tarjeta)</option>
+      <option value="US">🇺🇸 EE. UU. / Global (USD • Zelle vía Rampa / Tarjeta)</option>
     </select>
 
     <span class="lbl">2. Tu Nombre:</span>
@@ -127,7 +134,7 @@
 
 <script>
 let tasas = {COP: 4250, CLP: 980, MXN: 20.3, PEN: 3.75, US: 1}, cfgGlobal = {};
-const monedas = {CO: "COP", CL: "CLP", MX: "MXN", PE: "PEN", US: "USD"};
+const monedas = {CO: "COP", CL: "CLP", MX: "MXN", PE: "PEN", AR: "ARS", EC: "USD", PA: "USD", BO: "BOB", DO: "DOP", BR: "BRL", ES: "EUR", US: "USD"};
 
 async function iniciar() {
   const params = new URLSearchParams(window.location.search);
@@ -148,12 +155,12 @@ function recalcular() {
   const p = document.getElementById("selPais").value;
   const usd = parseFloat(document.getElementById("inUsd").value) || 0;
   const mon = monedas[p] || "USD";
-  const tasa = p === "US" ? 1 : (tasas[mon] || 1);
+  const tasa = mon === "USD" ? 1 : (tasas[mon] || 1);
   const local = (usd * tasa).toLocaleString("es-CO", {maximumFractionDigits: 2});
   document.getElementById("lblLocal").innerText = mon + " $" + local;
   document.getElementById("lblUsdDetalle").innerText = "Monto neto a recibir: $" + usd.toFixed(2) + " USD (USDT)";
 
-  const latam = ["CO", "CL", "MX", "PE"].includes(p);
+  const latam = ["CO", "CL", "MX", "PE", "AR", "BR"].includes(p);
   const baseRampa = latam ? "https://koywe.com" : (cfgGlobal.enlace_rampa || "https://transak.com");
   const w = encodeURIComponent(cfgGlobal.wallet_usdt_polygon || "");
   document.getElementById("btnRampa").href = baseRampa + (baseRampa.includes("?") ? "&" : "?") + "cryptoCurrencyCode=USDT&network=polygon&defaultFiatAmount=" + usd + "&fiatCurrency=" + mon + "&walletAddress=" + w;

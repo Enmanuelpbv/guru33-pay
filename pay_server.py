@@ -7,7 +7,7 @@ from pay_db import DB, init_db, hash_pwd
 app = FastAPI(title="Guru33 Pay Global")
 init_db()
 
-CACHE_TASAS = {"ts": 0, "rates": {"COP": 4250.0, "CLP": 980.0, "MXN": 20.3, "PEN": 3.75, "ARS": 1150.0, "VES": 935.0}}
+CACHE_TASAS = {"ts": 0, "rates": {"COP": 4250.0, "CLP": 980.0, "MXN": 20.3, "PEN": 3.75, "ARS": 1150.0, "BOB": 6.91, "DOP": 60.5, "EUR": 0.92, "BRL": 5.80, "VES": 935.0}}
 
 def obtener_tasas():
     ahora = time.time()
@@ -17,7 +17,7 @@ def obtener_tasas():
         r = requests.get("https://er-api.com", timeout=6)
         if r.status_code == 200:
             rates = r.json().get("rates", {})
-            for mon in ["COP", "CLP", "MXN", "PEN", "ARS", "VES"]:
+            for mon in ["COP", "CLP", "MXN", "PEN", "ARS", "BOB", "DOP", "EUR", "BRL", "VES"]:
                 if mon in rates:
                     CACHE_TASAS["rates"][mon] = round(float(rates[mon]), 2)
             CACHE_TASAS["ts"] = ahora
