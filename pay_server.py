@@ -44,6 +44,7 @@ class ConfigReq(BaseModel):
     enlace_rampa: str
     whatsapp: str
     margen_pct: str = '3.0'
+    metodos_pais: str = '{}'
 
 class EstadoReq(BaseModel):
     password: str
@@ -104,9 +105,12 @@ def admin_config(req: ConfigReq):
         ("wallet_usdt_polygon", req.wallet_usdt_polygon.strip()),
         ("enlace_rampa", req.enlace_rampa.strip()),
         ("whatsapp", "".join(c for c in req.whatsapp if c.isdigit())),
-        ("margen_pct", str(max(0.0, float(req.margen_pct or 0))))
+        ("margen_pct", str(max(0.0, float(req.margen_pct or 0)))),
+        ("metodos_pais", req.metodos_pais)
     ]:
-        db.execute("UPDATE config SET valor = ? WHERE clave = ?", (v, k))
+        db.execute("SELECT clave FROM config WHERE clave = ?", (k,))
+        if db.fetchone(): db.execute("UPDATE config SET valor = ? WHERE clave = ?", (v, k))
+        else: db.execute("INSERT INTO config (clave, valor) VALUES (?, ?)", (k, v))
     db.commit()
     db.close()
     return {"ok": True}
