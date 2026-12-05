@@ -63,6 +63,7 @@
     <div class="box-total">
       <div style="font-size:11px;color:#94A3B8">Equivalente aproximado en tu moneda local:</div>
       <div class="monto-big" id="lblLocal">COP $42,500</div>
+      <div style="font-size:11px;color:#FACC15;margin-top:4px;font-weight:700" id="lblTasaPais">Tasa del día: 1 USD = 4,250 COP</div>
       <div style="font-size:11px;color:#4ADE80;margin-top:2px" id="lblUsdDetalle">Monto neto: $10.00 USD (USDT)</div>
     </div>
   </div>
@@ -158,6 +159,7 @@ function recalcular() {
   const tasa = mon === "USD" ? 1 : (tasas[mon] || 1);
   const local = (usd * tasa).toLocaleString("es-CO", {maximumFractionDigits: 2});
   document.getElementById("lblLocal").innerText = mon + " $" + local;
+  document.getElementById("lblTasaPais").innerText = mon === "USD" ? "Tasa directa en Dólares: 1 USD = 1.00 USDT" : ("Tasa aplicada hoy: 1 USD = " + tasa.toLocaleString("es-CO", {maximumFractionDigits: 2}) + " " + mon);
   document.getElementById("lblUsdDetalle").innerText = "Monto neto a recibir: $" + usd.toFixed(2) + " USD (USDT)";
 
   const latam = ["CO", "CL", "MX", "PE", "AR", "BR"].includes(p);
