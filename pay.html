@@ -181,7 +181,7 @@ function recalcular() {
   document.getElementById("lblUsdDetalle").innerText = "Monto neto a recibir: $" + usd.toFixed(2) + " USD (USDT)";
 
   const w = encodeURIComponent(cfgGlobal.wallet_usdt_polygon || "");
-  document.getElementById("btnRampa").href = "https://paybis." + "com/buy-tether-polygon/";
+  document.getElementById("btnRampa").href = (p === "BR") ? ("https://www.ripio." + "com/br") : ("https://paybis." + "com/buy-tether-polygon/");
 }
 
 function copiar(id) {
